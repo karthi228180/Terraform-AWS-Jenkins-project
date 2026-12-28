@@ -52,6 +52,13 @@ deploy_container() {
 
   docker rm -f "$new" 2>/dev/null || true
 
+  if ! docker network inspect appnet >/dev/null 2>&1; then
+    echo "Creating Docker network: appnet"
+    docker network create appnet
+  else
+    echo "Docker network appnet already exists"
+  fi
+
   # shellcheck disable=SC2086
   docker run -d --name "$new" --network appnet --restart unless-stopped $port_map \
     --log-driver=awslogs --log-opt awslogs-region="$REGION" \
