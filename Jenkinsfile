@@ -118,11 +118,11 @@ pipeline {
             steps {
                 dir('application-code/app-tier') {
                     sh 'npm audit --audit-level=high || true'
-                    sh 'trivy fs --exit-code 5 --severity CRITICAL --ignore-unfixed .'
+                    sh 'trivy fs --exit-code 1 --severity CRITICAL --ignore-unfixed .'
                 }
                 dir('application-code/web-tier') {
                     sh 'npm audit --audit-level=high || true'
-                    sh 'trivy fs --exit-code 5 --severity CRITICAL --ignore-unfixed .'
+                    sh 'trivy fs --exit-code 1 --severity CRITICAL --ignore-unfixed .'
                 }
             }
         }
