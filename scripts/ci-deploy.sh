@@ -9,7 +9,7 @@ set -euo pipefail
 ENVIRONMENT="$1"
 APP_IMAGE="$2"
 WEB_IMAGE="$3"
-REGION="${AWS_REGION:-us-east-1}"
+REGION="${AWS_REGION:-ap-south-1}"
 PROJECT="${PROJECT_NAME:-myapp}"
 ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 BUCKET="${PROJECT}-deploy-artifacts-${ACCOUNT_ID}"

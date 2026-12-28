@@ -52,8 +52,8 @@ cp staging.tfvars.example staging.tfvars
 
 export TF_VAR_db_password="ChangeMe123!"   # never put this in a file
 terraform init
-terraform plan  -var-file=staging.tfvars
-terraform apply -var-file=staging.tfvars
+terraform plan  --var-file=staging.tfvars
+terraform apply --var-file=staging.tfvars
 ```
 
 Grab the outputs you'll need next:

@@ -8,7 +8,7 @@ environment  = "staging"
 availability_zones   = ["ap-south-1a", "ap-south-1b"]
 public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
 private_subnet_cidrs = ["10.0.11.0/24", "10.0.12.0/24"]
-admin_ssh_cidr       = "49.37.176.2/32" # <-- replace with YOUR IP, not 0.0.0.0/0
+admin_ssh_cidr       = "49.37.251.0/32" # <-- replace with YOUR IP, not 0.0.0.0/0
 
 instance_type          = "t2.large"
 instance_count         = 2
