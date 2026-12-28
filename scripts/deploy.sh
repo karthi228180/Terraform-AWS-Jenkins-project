@@ -5,9 +5,25 @@ set -euxo pipefail
 
 APP_IMAGE="$1"
 WEB_IMAGE="$2"
-REGION="$(curl -s http://169.254.169.254/latest/meta-data/placement/region)"
+# REGION="$(curl -s http://169.254.169.254/latest/meta-data/placement/region)"
 REGISTRY="$(echo "$APP_IMAGE" | cut -d/ -f1)"
-INSTANCE_ID="$(curl -s http://169.254.169.254/latest/meta-data/instance-id)"
+# INSTANCE_ID="$(curl -s http://169.254.169.254/latest/meta-data/instance-id)"
+
+# Retrieve EC2 metadata using IMDSv2
+TOKEN=$(curl -fsS -X PUT \
+  "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+
+REGION=$(curl -fsS \
+  -H "X-aws-ec2-metadata-token: $TOKEN" \
+  "http://169.254.169.254/latest/meta-data/placement/region")
+
+INSTANCE_ID=$(curl -fsS \
+  -H "X-aws-ec2-metadata-token: $TOKEN" \
+  "http://169.254.169.254/latest/meta-data/instance-id")
+
+echo "Region: $REGION"
+echo "Instance ID: $INSTANCE_ID"
 
 aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 
