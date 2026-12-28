@@ -68,7 +68,7 @@ deploy_container() {
 
   sleep 5
   # Fail fast and leave the OLD container running if the new one is unhealthy.
-  docker exec "$new" wget -qO- "http://localhost:${health_port}/health"
+  docker exec "$new" wget -qO- "http://127.0.0.1:${health_port}/health"
 
   docker rm -f "$name" 2>/dev/null || true
   docker rename "$new" "$name"
